@@ -1,132 +1,82 @@
-# 🥦 Smart Bridge - AI Powered Produce Classifier 🍎
+# 🥦 Smart Bridge: AI-Powered Produce Classifier
 
-**Smart Bridge** is an AI-powered web application that detects whether fruits and vegetables are *fresh* or *rotten* using deep learning (VGG16). Built with a modern UI and deployed on Render, this tool provides instant quality analysis with a single image upload.
+A web app that tells you whether a fruit or vegetable is **fresh or rotten** from a single photo. It uses a VGG16 transfer-learning model served through Flask.
 
----
+[**Live demo**](https://smartsort-backend.onrender.com) · [Demo video](https://drive.google.com/file/d/1EcAr1ilwNYb5LmQCAqHbLeSSfQie_aP0/view?usp=drive_link)
 
-## 🚀 Live Demo
+> The demo runs on a free Render instance, so the first load can take about a minute. Refresh once it wakes up.
 
-🔗 **[Smart Bridge Live App](https://smartsort-backend.onrender.com)**
- Click the link and wait a minute to load the application and then refresh or open in a new tab
----
+![Home page](Executablefiles/static/image/home.png.PNG)
 
-## 📸 Demo Visuals
+## What it does
 
-### 🏠 Home Page  
-file:///C:/Users/USER/OneDrive/Desktop/long/smart-bridge-main/Executablefiles/templates/index.html
+- Upload an image of a fruit or vegetable
+- The model classifies it into one of **28 classes**: 14 produce types × healthy / rotten
+- Shows the predicted class with a confidence score
+- Responsive dark-theme UI
 
-### 🔍 Predict Page  
-![Predict]file:///C:/Users/USER/OneDrive/Desktop/long/smart-bridge-main/Executablefiles/templates/predict.html
+**Produce covered:** apple, banana, bell pepper, carrot, cucumber, grape, guava, jujube, mango, orange, pomegranate, potato, strawberry, tomato.
 
-### 📈 Result Output  
-![Result]file:///C:/Users/USER/OneDrive/Desktop/long/smart-bridge-main/Executablefiles/templates/output.html
-### About
-![About]file:///C:/Users/USER/OneDrive/Desktop/long/smart-bridge-main/Executablefiles/templates/about.html
+## How it works
 
-### Contact
-![Contact]file:///C:/Users/USER/OneDrive/Desktop/long/smart-bridge-main/Executablefiles/templates/contact.html
-## 🎥Demo Video:
-https://drive.google.com/file/d/1EcAr1ilwNYb5LmQCAqHbLeSSfQie_aP0/view?usp=drive_link
+1. **Data**: Kaggle *Fruit and Vegetable Diseases* dataset, 224×224 images, 80/20 train/validation split, with augmentation (rotation, zoom, horizontal flip).
+2. **Model**: VGG16 (ImageNet weights) as a frozen feature extractor, with a custom dense classifier head. The last 4 VGG16 layers were then unfrozen and fine-tuned at a low learning rate (`1e-5`).
+3. **Result**: about **82% validation accuracy** after the first 10 training epochs (before fine-tuning). See `SmartSorting_Training.ipynb`.
+4. **Serving**: Flask app (`app.py`) that downloads the trained `.h5` model on first start, preprocesses the upload and returns the top prediction.
+5. **Deployment**: Docker + Gunicorn on Render.
 
-## 💡 Features
+## Screenshots
 
-- ✅ Upload an image of a fruit or vegetable  
-- ✅ Predict whether it’s **Healthy** or **Rotten**  
-- ✅ Stunning modern UI with dark theme and glassmorphism  
-- ✅ Fully responsive for all devices  
-- ✅ Backend powered by Flask + TensorFlow (VGG16)  
-- ✅ Hosted & Live on Render
+| Predict | Result |
+|---|---|
+| ![Predict](Executablefiles/static/image/predict.png.PNG) | ![Result](Executablefiles/static/image/result.png.PNG) |
 
----
+## Tech stack
 
-## ⚙️ Technologies Used
+Python · Flask · TensorFlow / Keras · VGG16 · NumPy · HTML / CSS / JavaScript · Docker · Gunicorn · Render
 
-- **Frontend:** HTML, CSS, JavaScript  
-- **Backend:** Python Flask  
-- **Deep Learning:** TensorFlow, Keras, VGG16  
-- **Deployment:** Render (Backend), GitHub Hosting  
+## Run locally
 
----
-## 🗂️ Project Structure
-```
-smart-sorting/
-│
-├── app.py # Flask backend
-├── healthy_vs_rotten.h5 # Trained model
-├── requirements.txt
-│
-├── templates/ # HTML files
-│ ├── index.html
-│ ├── about.html
-│ ├── contact.html
-│ ├── predict.html
-│ └── output.html
-│
-├── static/
-│ ├── css/
-│ │ └── style.css
-│ └── img/
-│ ├── banner.jpg
-│ ├── email.png
-│ ├── github.png
-│ └── linkedin.png
-│
-└── screenshots/
-├── home.png
-├── predict.png
-└── contact.png
+```bash
+git clone https://github.com/ShaikThasmiya26/AI-Powered-Produce-Classifier.git
+cd AI-Powered-Produce-Classifier/Executablefiles
 
-
-```
-
-
-## 📦 How to Run Locally
-```
-# Clone the repository
-git clone (https://github.com/ShaikThasmiya26/Smart-bridge)
-
-# Optional: create virtual environment
 python -m venv venv
-venv\Scripts\activate     # For Windows
-# source venv/bin/activate  # For macOS/Linux
-
-# Install dependencies
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
-# Run the Flask application
 python app.py
+```
 
+Open http://127.0.0.1:5000. The model file is downloaded automatically on first run.
 
-Then open http://127.0.0.1:5000 in your browser.
-
+## Repository layout
 
 ```
-## 👥 Development Team
+Executablefiles/
+├── app.py                      # Flask backend
+├── SmartSorting_Training.ipynb # Model training and fine-tuning notebook
+├── Templates/                  # HTML pages (home, predict, output, about, contact)
+├── static/                     # CSS and images
+├── Dockerfile, render.yaml     # Deployment config
+└── requirements.txt
+Video Demo/                     # Project demo video
+```
 
-| Name             | Role               | GitHub Profile                          |
-|------------------|--------------------|------------------------------------------|
-| Shaik Thasmiya   | Project member & Developer|(https://github.com/ShaikThasmiya26) |
+## Use cases
 
-## 🎯 Use Cases-
-🏭 Factories: Automated sorting of fresh vs rotten produce
+- **Food factories**: automated sorting of fresh vs rotten produce
+- **Supermarkets**: quality checks at delivery docks
+- **Smart homes**: alerts to use produce before it spoils
 
-🛒 Supermarkets: Quality check at delivery docks
+## Team
 
-🏠 Smart Homes: Alert users to use produce before it spoils
+Built as a team project. Developer: **Shaik Thasmiya** ([@ShaikThasmiya26](https://github.com/ShaikThasmiya26)).
 
-🙌 Acknowledgements-
-Kaggle Dataset – for the fruit and vegetable dataset
+## Acknowledgements
 
-TensorFlow – deep learning framework
+Kaggle dataset authors · TensorFlow/Keras · VGG16 (Simonyan & Zisserman) · Flask
 
-VGG16 – pre-trained model for transfer learning
+## License
 
-Flask – lightweight Python web framework
-
-# ✍️ Author
-## 🧑🏻‍💻 Shaik Thasmiya
-## 🔗 GitHub: https://github.com/ShaikThasmiya26
-## 🔗 Repository:https://github.com/ShaikThasmiya26/Smart-bridge
-
-## 📜 License
-This project is licensed under the MIT License. See the LICENSE file for details.
+MIT. See [LICENSE](LICENSE).
