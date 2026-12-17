@@ -69,10 +69,6 @@ Video Demo/                     # Project demo video
 - **Supermarkets**: quality checks at delivery docks
 - **Smart homes**: alerts to use produce before it spoils
 
-## Team
-
-Built as a team project. Developer: **Shaik Thasmiya** ([@ShaikThasmiya26](https://github.com/ShaikThasmiya26)).
-
 ## Acknowledgements
 
 Kaggle dataset authors · TensorFlow/Keras · VGG16 (Simonyan & Zisserman) · Flask
